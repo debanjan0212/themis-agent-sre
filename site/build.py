@@ -93,7 +93,7 @@ def values(d: dict) -> dict:
     note_bench = (
         f"themis bench: {b['users']} simulated users, seed {b['seed']}, {journeys:,} journeys across {len(b['final_autonomy'])} agents, {len(b['experiments'])} faults one after"
         f" another, SLO windows compressed {b['window_scale']} times, {b['database'].split('+')[0]}, {b['machine']}."
-        " The models and tools are simulated; the control plane is the released code."
+        " The models and tools are simulated; the control plane is the code in this repository."
     )
     note_soak = (
         f"scripts/soak.py: {st['replicas']} replicas behind a load balancer on production settings ({st['eval_interval_s']:g} s evaluator"
