@@ -34,7 +34,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
-      - run: pip install bandit pip-audit
+      - run: pip install bandit==1.9.4 pip-audit==2.10.1
       - name: Static analysis (medium or worse fails)
         run: bandit -q -ll -r themis
       - name: Known vulnerabilities in the exact versions that ship

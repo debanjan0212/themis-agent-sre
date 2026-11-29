@@ -163,7 +163,8 @@ Run as many replicas as you like against the same Postgres. They all take traffi
 evaluator and another takes over if it dies. For Kubernetes, `deploy/kubernetes` has the manifests: 3 to 8
 replicas across zones, a disruption budget, an autoscaler, a canary rollout judged against Themis's own SLO, and
 a network policy. They are rendered by [IntentOps](https://github.com/debanjan0212/intentops) from
-`deploy/intent.yaml`; change that file and run `make render`. Every setting is in
+`deploy/intent.yaml`; change that file and run `make render`. No image is published yet, so set `image` there to
+one you built with `make image`. Every setting is in
 [docs/CONFIGURATION.md](docs/CONFIGURATION.md) and day-two operations are in [docs/RUNBOOK.md](docs/RUNBOOK.md).
 
 ## What was measured
@@ -205,8 +206,10 @@ evidence, decision, recovery, tokens and cost. A pull request that changes the b
 scripted playbook and no model, so the plumbing is proven before a token is spent.
 
 The first two runs on Claude Haiku, both on 26 November 2026 ([run 1](https://github.com/debanjan0212/themis-agent-sre/actions/runs/45883187675),
-[run 2](https://github.com/debanjan0212/themis-agent-sre/actions/runs/45886317279), written up in
-[`docs/RESULTS-real.md`](docs/RESULTS-real.md)):
+[run 2](https://github.com/debanjan0212/themis-agent-sre/actions/runs/45886317279)). Run 2 is written up in
+[`docs/RESULTS-real.md`](docs/RESULTS-real.md). Run 1's write-up is on the
+[`bench-real/run-45883187675`](https://github.com/debanjan0212/themis-agent-sre/blob/bench-real/run-45883187675/docs/RESULTS-real.md)
+branch:
 
 | Run | Prometheus paged after | Agent took | Shop healthy after the page | Model calls | Tokens | Cost |
 |---|---|---|---|---|---|---|
@@ -262,8 +265,13 @@ Telemetry is treated as untrusted input everywhere, including in the dashboard. 
 - Outside agent-harness-sdk the gate is advisory: a runtime that ignores it is not stopped. Enforce it where
   your agents call tools.
 - Agents share one ingest key per tenant, so spans are not tied to an agent's identity.
-- The measured results come from a simulator. No hosted model has been run through the benchmark yet.
+- The fleet results above come from a simulator. A hosted model (Claude Haiku) has worked only one fault on a
+  live cluster, twice.
 - The container image is built and started by CI; it was not built on the machine this version was written on.
+- No workflow publishes the image, and no version is tagged yet. `deploy/intent.yaml` and `deploy/kubernetes`
+  name `ghcr.io/debanjan0212/themis-agent-sre:0.1.0`, an older version than the code (0.2.0), and nothing here
+  pushes that tag. Build the image with `make image`, push it to your own registry, and change `image` in
+  `deploy/intent.yaml`.
 
 The plan for each of these is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -278,7 +286,8 @@ The plan for each of these is in [docs/ROADMAP.md](docs/ROADMAP.md).
 | [docs/RELIABILITY.md](docs/RELIABILITY.md) | Themis held to its own SLO while it is broken on purpose |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | branches, what a change needs, where things are |
 
-`make check` runs everything CI runs. `python scripts/film.py out/` re-records the demo video from a live run.
+`make check` runs the lint, the tests, Bandit and pip-audit. CI also runs the ecosystem tests, builds and starts
+the image, and adds gitleaks, Trivy and CodeQL. `python scripts/film.py out/` re-records the demo video from a live run.
 The product page in `site/` is built from the measured results by `python site/build.py` and published to
 GitHub Pages by `.github/workflows/pages.yml`.
 

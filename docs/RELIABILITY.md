@@ -3,7 +3,8 @@
 Themis watches other systems' error budgets, so it has to keep its own. This page holds it to the SLO
 in `deploy/intent.yaml` (99.9% available, p95 under 300 ms) while it is broken on purpose.
 
-Every number here was measured by `scripts/soak.py` and written by it. Run it yourself with `make soak`.
+Every number here was measured by `scripts/soak.py` and written by it. To run it yourself, start an empty
+PostgreSQL and follow the usage at the top of `scripts/soak.py`.
 
 ## The setup
 
