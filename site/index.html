@@ -321,7 +321,7 @@
           </tbody>
         </table>
         <ol class="notes">
-          <li><sup>1</sup> themis bench: 16 simulated users, seed 7, 3,955 journeys across 10 agents, 4 faults one after another, SLO windows compressed 120 times, postgresql, x86_64, 2 CPUs, Python 3.13.18. The models and tools are simulated; the control plane is the released code.</li>
+          <li><sup>1</sup> themis bench: 16 simulated users, seed 7, 3,955 journeys across 10 agents, 4 faults one after another, SLO windows compressed 120 times, postgresql, x86_64, 2 CPUs, Python 3.13.18. The models and tools are simulated; the control plane is the code in this repository.</li>
           <li><sup>2</sup> scripts/soak.py: 3 replicas behind a load balancer on production settings (15 s evaluator interval), 40 journeys a second (480 spans) with 100 gate pollers and 3 dashboard viewers for 240 s, on PostgreSQL. The leader was killed with SIGKILL, another stopped with SIGTERM, and PostgreSQL stopped for 8 s. x86_64, 2 CPUs, Python 3.13.18, shared by every process. Latency measured at the load balancer.</li>
         </ol>
       </section>

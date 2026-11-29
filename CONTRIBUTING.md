@@ -12,7 +12,7 @@ git switch main && git pull
 git switch -c feature/short-name
 pip install -e ".[dev,postgres,ui-test]"
 # ... make the change ...
-make check          # lint, tests, security scan: what CI runs
+make check          # lint, tests, Bandit and pip-audit: what CI runs, except the ecosystem, image and security jobs
 git push -u origin feature/short-name    # then open a pull request into main
 ```
 
