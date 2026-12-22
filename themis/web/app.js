@@ -520,7 +520,7 @@ function journeys(openId) {
       table,
       h(
         "table",
-        {},
+        { class: "journeys" },
         h("thead", {}, h("tr", {}, ...["Ended", "User", "Journey", "Took", "Cost", "Result", "Cause"].map((t) => h("th", {}, t)))),
         h(
           "tbody",
@@ -631,6 +631,8 @@ function journeys(openId) {
         ),
       ),
     );
+    // on a phone the details sit under the whole list, so bring them into view
+    if (detail.offsetTop > table.offsetTop) detail.scrollIntoView({ block: "start" });
   }
 
   every(2500, refresh);
@@ -670,7 +672,7 @@ function agents(name) {
   if (name) return agentDetail(name);
   const cards = h("div", { class: "cards" });
   view.append(
-    h("div", { class: "stack" }, h("h1", {}, "Agents"), h("p", { class: "mute" }, "Each agent has its own targets. Spend the error budget too fast and it loses autonomy until it behaves again."), cards),
+    h("div", { class: "stack" }, h("h1", {}, "Agents"), h("p", { class: "mute" }, "Each agent has its own targets. Spend the error budget too fast and it loses autonomy until it behaves again. The number is how often it did well. The bar is the error budget left."), cards),
   );
   every(2500, async () => {
     const o = await api("/api/overview");

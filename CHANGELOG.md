@@ -4,6 +4,9 @@ Every release, newest first. Versions follow semantic versioning.
 
 ## Unreleased
 
+- **Fixed on a phone:** the fleet map no longer pushes the page wider than the screen, the sections stay on one line,
+  the journeys list shows the result without scrolling sideways, and tapping a journey brings its details into view.
+- The Agents page says what its bars mean: the error budget left, not the success rate.
 - **`themis bench-real`:** real faults on a real kind cluster, worked by an on-call agent on agent-harness-sdk with
   real tools (Argus's MCP server over Prometheus, Loki, Tempo and kubectl, and git), acting through the gate. Runs
   on Claude Haiku from `.github/workflows/bench-real.yml` through workload identity federation, with a hard cap on

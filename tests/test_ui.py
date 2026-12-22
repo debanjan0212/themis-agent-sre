@@ -95,6 +95,22 @@ def test_dashboard_views_work_and_telemetry_is_never_run_as_code(browser, lab):
     page.close()
 
 
+def test_nothing_is_wider_than_a_phone(browser, lab):
+    page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    page.goto(f"{lab.url}/#key={lab.key}")
+    page.wait_for_selector("svg .body")
+    for route in ("", "journeys", "agents", "chaos", "incidents"):
+        page.goto(f"{lab.url}/#/{route}")
+        page.wait_for_timeout(600)
+        assert page.evaluate("document.documentElement.scrollWidth") <= 390, route
+    page.goto(f"{lab.url}/#/journeys")
+    page.locator("tr.pick").first.tap()
+    page.wait_for_selector(".water")
+    assert page.get_by_role("heading", name="What it used").is_visible()
+    assert page.evaluate("scrollY") > 0  # the details were brought into view
+    page.close()
+
+
 def test_without_a_key_the_dashboard_asks_for_one_and_shows_nothing(browser, lab):
     page = browser.new_page()
     page.goto(lab.url)
