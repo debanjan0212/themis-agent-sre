@@ -1,22 +1,48 @@
-# Dependabot opens a pull request when a dependency has an update or a security fix.
-# That is the "fix" half of scanning: the scanners find the problem, this proposes the change.
-# Its pull requests go to main, like every other change.
+# Dependabot opens one pull request a month per kind of dependency, with every small update in it.
+# Big jumps (new major versions) are done by hand, so they are ignored here.
+# Security fixes for packages are not affected: they still come at once, one by one. Base images have no such
+# alerts, so they are looked at every week.
 version: 2
 updates:
   - package-ecosystem: pip
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    # wait a week before proposing a new release, so a bad one has time to be caught and pulled
+    cooldown:
+      default-days: 7
+    groups:
+      python:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
-  # keeps the commit pins in .github/workflows current
+    # wait a week before proposing a new release, so a bad one has time to be caught and pulled
+    cooldown:
+      default-days: 7
+    groups:
+      docker:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # a new Python line (3.15 to 3.16) counts as a minor update, but it needs its own test
+      - dependency-name: "python"
+        update-types: ["version-update:semver-minor"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    # wait a week before proposing a new release, so a bad one has time to be caught and pulled
+    cooldown:
+      default-days: 7
     groups:
-      # init, analyze and upload-sarif must run the same CodeQL version, so they update together
-      codeql:
-        patterns: ["github/codeql-action*"]
+      actions:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
